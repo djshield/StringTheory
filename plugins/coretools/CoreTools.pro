@@ -27,8 +27,8 @@ DESTDIR = $$OUT_PWD/../../app
 
 INCLUDEPATH += ../interface
 
-win32:LIBS += iphlpapi.lib \
-        ws2_32.lib
+win32-g++:LIBS += -liphlpapi -lws2_32
+win32-msvc*:LIBS += iphlpapi.lib ws2_32.lib
 
 # Application
 

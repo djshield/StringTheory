@@ -52,9 +52,13 @@ FORMS    += ui/mainwindow.ui \
     ui/textformat.ui \
     ui/aboutdialog.ui
 
-win32 {
+win32-msvc* {
     RC_FILE = res/resources.rc
     OTHER_FILES += res/resources.rc
+}
+
+win32-g++ {
+    RC_ICONS = res/appicon.ico
 }
 
 macx {
@@ -65,7 +69,7 @@ RESOURCES += \
     res/resources.qrc
 
 # Debug symbols
-win32 {
+win32-msvc* {
     QMAKE_CXXFLAGS += /Zi
     QMAKE_LFLAGS += /INCREMENTAL:NO /Debug
 }
